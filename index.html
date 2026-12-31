@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOP ORIGINS | Tienda Digital</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #1b1e28;
+      --muted: #667085;
+      --border: #e7e1d7;
+      --primary: #1a2342;
+      --discord: #5865f2;
+      --accent-red: #e11d48;
+      --accent-purple: #7c3aed;
+      --accent-green: #16a34a;
+      --accent-blue: #2563eb;
+      --accent-orange: #ea580c;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(20, 24, 38, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(86vw, 340px);
+      height: 100%;
+      background: var(--bg);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: -12px 0 32px rgba(0,0,0,0.12);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-link {
+      padding: 13px 6px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .btn-discord {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+    .btn-discord:hover { background: var(--discord); }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1a2342 0%, #3b1d6a 60%, #6d28d9 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+    .hero p { font-size: 0.92rem; color: #e2e8f0; margin-bottom: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-cta {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+    .pill-cta.ghost {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* Search & Filters */
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent-purple); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    }
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .card-top {
+      height: 8px;
+      background: var(--accent-purple);
+    }
+    .card-top.streaming { background: #e11d48; }
+    .card-top.completas { background: #d97706; }
+    .card-top.redes { background: #0284c7; }
+    .card-top.tiktok { background: #0f172a; }
+    .card-top.juegos { background: #2563eb; }
+    .card-top.codigos { background: #16a34a; }
+
+    .discount {
+      position: absolute;
+      top: 16px;
+      left: 10px;
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .cat-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--accent-red);
+    }
+    .old-price {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .btn-card {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Info Sections */
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+    .section-box h2 { font-size: 1.15rem; margin-bottom: 10px; }
+    .steps {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 760px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+    .step strong { display: block; margin-bottom: 4px; color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .modal p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .modal-price { font-size: 1.25rem; font-weight: 900; color: var(--accent-red); margin-bottom: 14px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span>SHOP ORIGINS</span>
+        <span class="brand-badge">MXN</span>
+      </div>
+      <button class="menu-btn" id="openMenuBtn" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <!-- Drawer Menu -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <strong>SHOP ORIGINS</strong>
+      <button class="menu-btn" id="closeMenuBtn" aria-label="Cerrar menú">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#catalogo" class="drawer-link" onclick="closeDrawer()">Catálogo</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('pavos'); closeDrawer()">Pavos y Club Crew</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('streaming'); closeDrawer()">Streaming (Perfiles)</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('completas'); closeDrawer()">Cuentas Completas</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('redes'); closeDrawer()">Redes y TikTok</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('juegos'); closeDrawer()">Juegos PS5 / Xbox</a>
+      <a href="#como-comprar" class="drawer-link" onclick="closeDrawer()">Cómo comprar</a>
+      <a href="#contacto" class="drawer-link" onclick="closeDrawer()">Contacto</a>
+    </nav>
+    <a class="btn-discord" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">
+      Únete a nuestro Discord
+    </a>
+  </aside>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Games FN Origin · SHOP ORIGINS</h1>
+      <p>Pavos, Club Fortnite Crew, códigos Xbox, streaming, cuentas completas, redes sociales, monedas TikTok Live y juegos PS5/Xbox. Entrega rápida y soporte 24/7.</p>
+      <div class="hero-actions">
+        <a class="pill-cta" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Abrir ticket en Discord</a>
+        <a class="pill-cta ghost" href="https://instagram.com/ORIGIN_SHOP7" target="_blank" rel="noopener">Instagram @ORIGIN_SHOP7</a>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalogo">
+      <input type="text" id="searchInput" class="search-box" placeholder="Buscar pavos, Netflix, Club Crew, TikTok, PS5..." />
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="todos">Todos</button>
+        <button class="filter-btn" data-cat="pavos">Pavos y Crew</button>
+        <button class="filter-btn" data-cat="codigos">Códigos Xbox</button>
+        <button class="filter-btn" data-cat="streaming">Perfiles Streaming</button>
+        <button class="filter-btn" data-cat="completas">Cuentas Completas</button>
+        <button class="filter-btn" data-cat="redes">Redes Sociales</button>
+        <button class="filter-btn" data-cat="tiktok">TikTok Live</button>
+        <button class="filter-btn" data-cat="juegos">Juegos PS5 / Xbox</button>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- How to buy -->
+    <section class="section-box" id="como-comprar">
+      <h2>¿Cómo comprar?</h2>
+      <div class="steps">
+        <div class="step"><strong>1. Elige tu producto</strong>Toca en "Ver detalles / Pedir" en el artículo que quieras y copia el mensaje del pedido.</div>
+        <div class="step"><strong>2. Abre ticket en soporte</strong>Entra a nuestro Discord o escríbenos por Instagram @ORIGIN_SHOP7 para confirmar disponibilidad.</div>
+        <div class="step"><strong>3. Recibe tu entrega</strong>Realiza tu pago y te entregamos rápido según el servicio (regalo, recarga, código o cuenta).</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section-box" id="contacto">
+      <h2>Contacto y Soporte</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">
+        Dudas, compras o garantía: saca ticket en soporte de Discord o manda mensaje directo.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-discord" style="margin-top:0;" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Discord: discord.gg/CGPKyDYZs7</a>
+        <a class="btn-secondary" href="https://instagram.com/ORIGIN_SHOP7" target="_blank" rel="noopener">Instagram: @ORIGIN_SHOP7</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 SHOP ORIGINS · Precios expresados en Pesos Mexicanos (MXN).<br />
+    Garantía streaming: aplica solo 25 días si es de 1 mes y así en adelante con los meses. Servicios de redes sociales sin garantía.
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Producto</h3>
+      <p id="modalDesc">Descripción</p>
+      <div class="modal-price" id="modalPrice">$0 MXN</div>
+      <div class="modal-actions">
+        <a class="btn-discord" style="margin-top:0;" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Pedir por Discord</a>
+        <button class="btn-secondary" id="copyOrderBtn">Copiar mensaje de pedido</button>
+        <button class="btn-secondary" id="closeModalBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // AQUÍ PUEDES AGREGAR, EDITAR O QUITAR PRODUCTOS Y JUEGOS DE PS5 / XBOX
+    const PRODUCTS = [
+      // Pavos vía regalo
+      { cat: "pavos", label: "Pavos Vía Regalo", title: "500 Pavos", sub: "Se envía como regalo en el juego", price: "$75 MXN" },
+      { cat: "pavos", label: "Pavos Vía Regalo", title: "800 Pavos", sub: "Se envía como regalo en el juego", price: "$115 MXN" },
+      { cat: "pavos", label: "Pavos Vía Regalo", title: "1,200 Pavos", sub: "Se envía como regalo en el juego", price: "$155 MXN" },
+      { cat: "pavos", label: "Pavos Vía Regalo", title: "1,500 Pavos", sub: "Se envía como regalo en el juego", price: "$200 MXN" },
+      { cat: "pavos", label: "Pavos Vía Regalo", title: "1,800 Pavos", sub: "Se envía como regalo en el juego", price: "$265 MXN" },
+      { cat: "pavos", label: "Pavos Vía Regalo", title: "2,000 Pavos", sub: "Se envía como regalo en el juego", price: "$330 MXN" },
+
+      // Pavos personales
+      { cat: "pavos", label: "Pavos Personales", title: "800 Pavos", sub: "Recarga directa a tu cuenta", price: "$145 MXN" },
+      { cat: "pavos", label: "Pavos Personales", title: "2,400 Pavos", sub: "Recarga directa a tu cuenta", price: "$350 MXN" },
+      { cat: "pavos", label: "Pavos Personales", title: "4,500 Pavos", sub: "Recarga directa a tu cuenta", price: "$570 MXN" },
+      { cat: "pavos", label: "Pavos Personales", title: "12,500 Pavos", sub: "Recarga directa a tu cuenta", price: "$1,380 MXN" },
+
+      // Club Fortnite Crew - Vinculación
+      { cat: "pavos", label: "Club Crew · Vinculación", title: "1 Mes de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos + Pase + Skin", price: "$70 MXN" },
+      { cat: "pavos", label: "Club Crew · Vinculación", title: "2 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$120 MXN" },
+      { cat: "pavos", label: "Club Crew · Vinculación", title: "3 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$170 MXN" },
+      { cat: "pavos", label: "Club Crew · Vinculación", title: "4 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$200 MXN" },
+      { cat: "pavos", label: "Club Crew · Vinculación", title: "5 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$265 MXN" },
+      { cat: "pavos", label: "Club Crew · Vinculación", title: "6 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$290 MXN" },
+
+      // Club Fortnite Crew - Perfil
+      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "1 Mes de Club Xbox", sub: "Cuenta personal / renovación", price: "$130 MXN" },
+      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "2 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$170 MXN" },
+      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "3 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$230 MXN" },
+      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "4 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$300 MXN" },
+      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "5 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$370 MXN" },
+      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "6 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$400 MXN" },
+
+      // Códigos Fortnite Xbox
+      { cat: "codigos", label: "Código Xbox", title: "Paquete Leyendas de Lava", sub: "Canjea en Xbox · Stock disponible", price: "Consultar" },
+      { cat: "codigos", label: "Código Xbox", title: "Storm-Wild Raven", sub: "Canjea en Xbox · Entrega inmediata", price: "Consultar" },
+      { cat: "codigos", label: "Código Xbox", title: "Paquete Leyendas de Menta", sub: "Canjea en Xbox · Entrega inmediata", price: "Consultar" },
+      { cat: "codigos", label: "Código Xbox", title: "Paquete Guardia Carmesí", sub: "Canjea en Xbox · Entrega inmediata", price: "Consultar" },
+      { cat: "codigos", label: "Código Xbox", title: "Paquete Leyendas Congeladas", sub: "Canjea en Xbox · Stock limitado", price: "Consultar" },
+      { cat: "codigos", label: "Código Xbox", title: "Paquete Rompeolas", sub: "Canjea en Xbox · Stock limitado", price: "Consultar" },
+
+      // Perfiles Streaming
+      { cat: "streaming", label: "Perfil Streaming", title: "Netflix Premium", sub: "Garantía 25 días por mes", price: "$97 MXN" },
+      { cat: "streaming", label: "Perfil Streaming", title: "Crunchyroll Perfil", sub: "Garantía 25 días por mes", price: "$48 MXN" },
+      { cat: "streaming", label: "Perfil Streaming", title: "Prime Video S/A", sub: "Garantía 25 días por mes", price: "$58 MXN" },
+      { cat: "streaming", label: "Perfil Streaming", title: "Disney+ Premium Perfil", sub: "Garantía 25 días por mes", price: "$53 MXN" },
+      { cat: "streaming", label: "Perfil Streaming", title: "Max Platino Perfil", sub: "Garantía 25 días por mes", price: "$45 MXN" },
+      { cat: "streaming", label: "Perfil Streaming", title: "Paramount+ Perfil", sub: "Garantía 25 días por mes", price: "$48 MXN" },
+      { cat: "streaming", label: "Perfil Streaming", title: "IPTV Perfil", sub: "Garantía 25 días por mes", price: "$38 MXN" },
+      { cat: "streaming", label: "Prime + Canales", title: "Prime con Canales", sub: "Paramount, Max, Fox One, Universal, Fox One Sport y ViX", price: "$145 MXN" },
+      { cat: "streaming", label: "Streaming", title: "ViX 1 Mes", sub: "Activación rápida", price: "$25 MXN" },
+      { cat: "streaming", label: "Streaming", title: "ViX Anual", sub: "Activación rápida", price: "$78 MXN" },
+      { cat: "streaming", label: "Streaming", title: "Fox One", sub: "Activación rápida", price: "$40 MXN" },
+      { cat: "streaming", label: "Streaming", title: "YouTube Individual 1M", sub: "Activación rápida", price: "$55 MXN" },
+
+      // Cuentas Completas
+      { cat: "completas", label: "Cuenta Completa", title: "Netflix Premium Completa", sub: "100% tuya · Garantía 25 días", price: "$250 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Netflix Privada", sub: "100% tuya · Garantía 25 días", price: "$160 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Crunchyroll Completa", sub: "100% tuya · Garantía 25 días", price: "$90 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Disney+ Premium Completa", sub: "100% tuya · Garantía 25 días", price: "$110 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Max 4 Dispositivos", sub: "100% tuya · Garantía 25 días", price: "$95 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Paramount+ Completa", sub: "100% tuya · Garantía 25 días", price: "$98 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Gemini 3 Meses", sub: "Activación rápida", price: "$165 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Prime Video con Canales", sub: "Paramount+, Max, Fox One, Universal, Fox One Sport y ViX", price: "$275 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "ViX Completa 1 Mes", sub: "Activación rápida", price: "$48 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "ViX Completa Anual", sub: "Activación rápida", price: "$135 MXN" },
+      { cat: "completas", label: "Cuenta Completa", title: "Fox One Completa", sub: "Activación rápida", price: "$90 MXN" },
+      { cat: "completas", label: "Apple TV", title: "Apple TV 1 Mes / 3 Meses", sub: "1M: $55 MXN · 3M: $140 MXN", price: "Desde $55 MXN" },
+      { cat: "completas", label: "Apps y Software", title: "Canva Pro Completa", sub: "1M $14 · 2M $36 · 3M $48 · 4M $58 · 5M $68 · 6M $88 · 10M $117", price: "Desde $14 MXN" },
+
+      // Redes Sociales
+      { cat: "redes", label: "Instagram", title: "Seguidores Instagram (1K)", sub: "Sin garantía", price: "$50 MXN" },
+      { cat: "redes", label: "Instagram", title: "Likes Instagram (1K)", sub: "Sin garantía", price: "$35 MXN" },
+      { cat: "redes", label: "Instagram", title: "Vistas Instagram (1K)", sub: "Sin garantía", price: "$30 MXN" },
+      { cat: "redes", label: "TikTok", title: "Seguidores TikTok (1K)", sub: "Sin garantía", price: "$55 MXN" },
+      { cat: "redes", label: "TikTok", title: "Likes TikTok (1K)", sub: "Sin garantía", price: "$40 MXN" },
+      { cat: "redes", label: "TikTok", title: "Vistas TikTok (1K)", sub: "Sin garantía", price: "$45 MXN" },
+
+      // Monedas TikTok Live
+      { cat: "tiktok", label: "TikTok Live", title: "100 Monedas", sub: "Pregunta por cualquier cantidad", price: "$45 MXN" },
+      { cat: "tiktok", label: "TikTok Live", title: "200 Monedas", sub: "Pregunta por cualquier cantidad", price: "$75 MXN" },
+      { cat: "tiktok", label: "TikTok Live", title: "500 Monedas", sub: "Pregunta por cualquier cantidad", price: "$150 MXN" },
+      { cat: "tiktok", label: "TikTok Live", title: "1,000 Monedas", sub: "Pregunta por cualquier cantidad", price: "$290 MXN" },
+      { cat: "tiktok", label: "TikTok Live", title: "1,500 Monedas", sub: "Pregunta por cualquier cantidad", price: "$390 MXN" },
+
+      // Juegos PS5 / Xbox (Ejemplo editable)
+      { cat: "juegos", label: "PS5 · Juego", title: "DRAGON BALL: Sparking! ZERO PS5", sub: "Ejemplo editable — cámbialo por tu stock", price: "$257 MXN", oldPrice: "$616 MXN", discount: "-36%" },
+      { cat: "juegos", label: "Xbox · Juego", title: "Agrega aquí tu juego de Xbox", sub: "Edita la lista PRODUCTS dentro de index.html", price: "Consultar" }
+    ];
+
+    let activeCat = "todos";
+    let selectedProduct = null;
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCat === "todos" || p.cat === activeCat;
+        const matchText = (p.title + " " + p.sub + " " + p.label).toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article class="card">
+          <div class="card-top ${p.cat}"></div>
+          ${p.discount ? `<span class="discount">${p.discount}</span>` : ""}
+          <div class="card-body">
+            <div class="cat-tag">${p.label}</div>
+            <h3 class="card-title">${p.title}</h3>
+            <p class="card-sub">${p.sub}</p>
+            <div class="price-row">
+              <span class="price">${p.price}</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
+            </div>
+            <button class="btn-card" onclick="openModal(${PRODUCTS.indexOf(p)})">Ver detalles / Pedir</button>
+          </div>
+        </article>
+      `).join("") || `<p style="grid-column:1/-1; color:var(--muted); padding:20px 0;">No se encontraron productos.</p>`;
+    }
+
+    function setFilter(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      render();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.cat));
+    });
+    searchInput.addEventListener("input", render);
+
+    // Drawer
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    document.getElementById("openMenuBtn").onclick = () => {
+      drawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    };
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+    document.getElementById("closeMenuBtn").onclick = closeDrawer;
+    drawerBackdrop.onclick = closeDrawer;
+
+    // Modal
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    function openModal(index) {
+      selectedProduct = PRODUCTS[index];
+      document.getElementById("modalTitle").textContent = selectedProduct.title;
+      document.getElementById("modalDesc").textContent = `${selectedProduct.label} — ${selectedProduct.sub}`;
+      document.getElementById("modalPrice").textContent = selectedProduct.price;
+      modalBackdrop.classList.add("open");
+    }
+    document.getElementById("closeModalBtn").onclick = () => modalBackdrop.classList.remove("open");
+    modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); };
+
+    document.getElementById("copyOrderBtn").onclick = () => {
+      if (!selectedProduct) return;
+      const msg = `Hola, me interesa pedir: ${selectedProduct.title} (${selectedProduct.label}) - ${selectedProduct.price}`;
+      navigator.clipboard.writeText(msg).then(() => {
+        const btn = document.getElementById("copyOrderBtn");
+        btn.textContent = "¡Mensaje copiado!";
+        setTimeout(() => btn.textContent = "Copiar mensaje de pedido", 1800);
+      });
+    };
+
+    render();
+  </script>
+</body>
+</html>
