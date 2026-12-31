@@ -6,31 +6,29 @@
   <title>SHOP ORIGINS | Tienda Digital</title>
   <style>
     :root {
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --text: #1b1e28;
-      --muted: #667085;
-      --border: #e7e1d7;
-      --primary: #1a2342;
+      --bg: #120d1d;
+      --surface: #1b152b;
+      --surface-2: #241c3a;
+      --text: #f8fafc;
+      --muted: #b8b0cf;
+      --border: rgba(255, 255, 255, 0.12);
+      --primary: #7c3aed;
       --discord: #5865f2;
-      --accent-red: #e11d48;
-      --accent-purple: #7c3aed;
-      --accent-green: #16a34a;
-      --accent-blue: #2563eb;
-      --accent-orange: #ea580c;
+      --accent-pink: #ec4899;
+      --accent-red: #fb7185;
       --radius: 16px;
-      --shadow: 0 8px 24px rgba(20, 24, 38, 0.06);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #281647 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
 
     /* Header */
@@ -38,8 +36,8 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 247, 242, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(18, 13, 29, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
@@ -51,14 +49,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.2rem; }
     .brand-badge {
       background: linear-gradient(135deg, #7c3aed, #ec4899);
       color: #fff;
@@ -68,328 +59,154 @@
       border-radius: 999px;
     }
     .menu-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      cursor: pointer;
-      color: var(--text);
+      width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 1.2rem; cursor: pointer;
     }
 
     /* Drawer */
     .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(86vw, 340px);
-      height: 100%;
-      background: var(--bg);
-      z-index: 70;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: -12px 0 32px rgba(0,0,0,0.12);
+      position: fixed; top: 0; right: 0; width: min(86vw, 340px); height: 100%;
+      background: var(--surface); z-index: 70; transform: translateX(100%);
+      transition: transform 0.25s ease; padding: 18px; display: flex; flex-direction: column; gap: 10px;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .drawer-nav {
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer-link {
-      padding: 13px 6px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-    .btn-discord {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      padding: 13px 16px;
-      border-radius: 12px;
-      margin-top: 8px;
-    }
-    .btn-discord:hover { background: var(--discord); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .drawer-link { padding: 12px 6px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
 
-    /* Container */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
+    .btn-discord {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #5865f2, #7c3aed); color: #fff;
+      font-weight: 800; padding: 12px 16px; border-radius: 12px; border: none; cursor: pointer;
     }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #1a2342 0%, #3b1d6a 60%, #6d28d9 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(236, 72, 153, 0.35);
       box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      min-height: 270px;
+      display: flex;
+      align-items: flex-end;
+      background:
+        linear-gradient(90deg, rgba(16, 10, 28, 0.94) 0%, rgba(16, 10, 28, 0.62) 60%, rgba(16, 10, 28, 0.28) 100%),
+        url("banner.jpg") center / cover no-repeat,
+        linear-gradient(135deg, #1a2342, #6d28d9 58%, #db2777);
     }
-    .hero h1 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
-    .hero p { font-size: 0.92rem; color: #e2e8f0; margin-bottom: 14px; }
+    .hero-content { position: relative; z-index: 2; padding: 22px; max-width: 660px; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .hero h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+    .hero p { font-size: 0.92rem; color: #ede9fe; margin-bottom: 14px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill-cta {
-      background: #fff;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 9px 14px;
-      border-radius: 10px;
+      background: #fff; color: #161026; font-weight: 800; font-size: 0.85rem; padding: 10px 14px; border-radius: 10px;
     }
     .pill-cta.ghost {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
     /* Search & Filters */
     .search-box {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-      outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.95rem; margin-bottom: 12px; outline: none;
     }
-    .search-box:focus { border-color: var(--accent-purple); }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
     .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
+      white-space: nowrap; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.83rem; font-weight: 700; cursor: pointer;
     }
-    .filter-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .filter-btn.active { background: linear-gradient(135deg, #7c3aed, #ec4899); border-color: transparent; }
+    .count-bar { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
 
     /* Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (min-width: 760px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    }
-    @media (min-width: 1024px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 760px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
     /* Card */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); position: relative;
+    }
+    .card-media {
       position: relative;
+      height: 118px;
+      background: var(--surface-2);
+      overflow: hidden;
     }
-    .card-top {
-      height: 8px;
-      background: var(--accent-purple);
+    .card-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
-    .card-top.streaming { background: #e11d48; }
-    .card-top.completas { background: #d97706; }
-    .card-top.redes { background: #0284c7; }
-    .card-top.tiktok { background: #0f172a; }
-    .card-top.juegos { background: #2563eb; }
-    .card-top.codigos { background: #16a34a; }
-
     .discount {
-      position: absolute;
-      top: 16px;
-      left: 10px;
-      background: var(--accent-red);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 6px;
+      position: absolute; top: 8px; left: 8px; background: #e11d48; color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 7px; border-radius: 6px;
     }
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .cat-tag {
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-    .card-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 4px;
-    }
-    .card-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      flex: 1;
-    }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .price {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--accent-red);
-    }
-    .old-price {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .cat-tag { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: #c4b5fd; margin-bottom: 4px; }
+    .card-title { font-size: 0.94rem; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+    .card-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .price { font-size: 1rem; font-weight: 900; color: var(--accent-red); }
+    .old-price { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; }
     .btn-card {
-      width: 100%;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 9px 10px;
-      border-radius: 10px;
-      cursor: pointer;
+      width: 100%; border: none; background: #2d224c; color: #fff; border: 1px solid var(--border);
+      font-weight: 700; font-size: 0.82rem; padding: 9px 10px; border-radius: 10px; cursor: pointer;
     }
 
     /* Info Sections */
     .section-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-top: 24px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; margin-top: 24px; box-shadow: var(--shadow);
     }
     .section-box h2 { font-size: 1.15rem; margin-bottom: 10px; }
-    .steps {
-      display: grid;
-      gap: 10px;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 760px) {
-      .steps { grid-template-columns: repeat(3, 1fr); }
-    }
-    .step {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.86rem;
-    }
-    .step strong { display: block; margin-bottom: 4px; color: var(--primary); }
+    .steps { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.86rem; }
+    .step strong { display: block; margin-bottom: 4px; color: #e9d5ff; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      z-index: 80; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface);
-      border-radius: 18px;
-      max-width: 420px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      max-width: 420px; width: 100%; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .modal-img {
+      width: 100%; height: 132px; object-fit: cover; border-radius: 12px;
+      margin-bottom: 12px; border: 1px solid var(--border);
     }
     .modal h3 { font-size: 1.15rem; margin-bottom: 6px; }
     .modal p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
     .modal-price { font-size: 1.25rem; font-weight: 900; color: var(--accent-red); margin-bottom: 14px; }
     .modal-actions { display: flex; flex-direction: column; gap: 8px; }
     .btn-secondary {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer;
     }
 
-    footer {
-      text-align: center;
-      padding: 24px 16px 36px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    footer { text-align: center; padding: 24px 16px 36px; font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <header class="header">
     <div class="header-inner">
       <div class="brand">
@@ -400,43 +217,47 @@
     </div>
   </header>
 
-  <!-- Drawer Menu -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
       <strong>SHOP ORIGINS</strong>
       <button class="menu-btn" id="closeMenuBtn" aria-label="Cerrar menú">✕</button>
     </div>
-    <nav class="drawer-nav">
+    <nav>
       <a href="#catalogo" class="drawer-link" onclick="closeDrawer()">Catálogo</a>
       <a href="#catalogo" class="drawer-link" onclick="setFilter('pavos'); closeDrawer()">Pavos y Club Crew</a>
-      <a href="#catalogo" class="drawer-link" onclick="setFilter('streaming'); closeDrawer()">Streaming (Perfiles)</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('codigos'); closeDrawer()">Códigos Xbox</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('streaming'); closeDrawer()">Perfiles Streaming</a>
       <a href="#catalogo" class="drawer-link" onclick="setFilter('completas'); closeDrawer()">Cuentas Completas</a>
-      <a href="#catalogo" class="drawer-link" onclick="setFilter('redes'); closeDrawer()">Redes y TikTok</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('redes'); closeDrawer()">Redes Sociales</a>
+      <a href="#catalogo" class="drawer-link" onclick="setFilter('tiktok'); closeDrawer()">TikTok Live</a>
       <a href="#catalogo" class="drawer-link" onclick="setFilter('juegos'); closeDrawer()">Juegos PS5 / Xbox</a>
       <a href="#como-comprar" class="drawer-link" onclick="closeDrawer()">Cómo comprar</a>
-      <a href="#contacto" class="drawer-link" onclick="closeDrawer()">Contacto</a>
     </nav>
-    <a class="btn-discord" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">
-      Únete a nuestro Discord
-    </a>
+    <a class="btn-discord" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Únete a nuestro Discord</a>
   </aside>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
-      <h1>Games FN Origin · SHOP ORIGINS</h1>
-      <p>Pavos, Club Fortnite Crew, códigos Xbox, streaming, cuentas completas, redes sociales, monedas TikTok Live y juegos PS5/Xbox. Entrega rápida y soporte 24/7.</p>
-      <div class="hero-actions">
-        <a class="pill-cta" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Abrir ticket en Discord</a>
-        <a class="pill-cta ghost" href="https://instagram.com/ORIGIN_SHOP7" target="_blank" rel="noopener">Instagram @ORIGIN_SHOP7</a>
+      <div class="hero-content">
+        <div class="hero-chips">
+          <span class="chip">REGALOS</span>
+          <span class="chip">RECARGAS</span>
+          <span class="chip">PASE DE BATALLA</span>
+          <span class="chip">FORTNITE CREW</span>
+          <span class="chip">SOPORTE 24/7</span>
+        </div>
+        <h1>Games FN Origin · SHOP ORIGINS</h1>
+        <p>Dudas o compras: saca ticket en soporte de Discord o escríbenos por Instagram.</p>
+        <div class="hero-actions">
+          <a class="pill-cta" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">discord.gg/CGPKyDYZs7</a>
+          <a class="pill-cta ghost" href="https://instagram.com/ORIGIN_SHOP7" target="_blank" rel="noopener">@ORIGIN_SHOP7</a>
+        </div>
       </div>
     </section>
 
-    <!-- Catalog -->
     <section id="catalogo">
       <input type="text" id="searchInput" class="search-box" placeholder="Buscar pavos, Netflix, Club Crew, TikTok, PS5..." />
-
       <div class="filters" id="filters">
         <button class="filter-btn active" data-cat="todos">Todos</button>
         <button class="filter-btn" data-cat="pavos">Pavos y Crew</button>
@@ -447,46 +268,32 @@
         <button class="filter-btn" data-cat="tiktok">TikTok Live</button>
         <button class="filter-btn" data-cat="juegos">Juegos PS5 / Xbox</button>
       </div>
-
+      <div class="count-bar" id="countBar"></div>
       <div class="grid" id="productGrid"></div>
     </section>
 
-    <!-- How to buy -->
     <section class="section-box" id="como-comprar">
       <h2>¿Cómo comprar?</h2>
       <div class="steps">
-        <div class="step"><strong>1. Elige tu producto</strong>Toca en "Ver detalles / Pedir" en el artículo que quieras y copia el mensaje del pedido.</div>
-        <div class="step"><strong>2. Abre ticket en soporte</strong>Entra a nuestro Discord o escríbenos por Instagram @ORIGIN_SHOP7 para confirmar disponibilidad.</div>
-        <div class="step"><strong>3. Recibe tu entrega</strong>Realiza tu pago y te entregamos rápido según el servicio (regalo, recarga, código o cuenta).</div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section-box" id="contacto">
-      <h2>Contacto y Soporte</h2>
-      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">
-        Dudas, compras o garantía: saca ticket en soporte de Discord o manda mensaje directo.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-discord" style="margin-top:0;" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Discord: discord.gg/CGPKyDYZs7</a>
-        <a class="btn-secondary" href="https://instagram.com/ORIGIN_SHOP7" target="_blank" rel="noopener">Instagram: @ORIGIN_SHOP7</a>
+        <div class="step"><strong>1. Elige tu producto</strong>Toca "Ver detalles / Pedir" y copia el mensaje.</div>
+        <div class="step"><strong>2. Abre ticket en soporte</strong>Entra a Discord o manda DM a @ORIGIN_SHOP7.</div>
+        <div class="step"><strong>3. Recibe tu entrega</strong>Confirma pago y recibe regalo, recarga, código o perfil.</div>
       </div>
     </section>
   </main>
 
   <footer>
-    © 2026 SHOP ORIGINS · Precios expresados en Pesos Mexicanos (MXN).<br />
-    Garantía streaming: aplica solo 25 días si es de 1 mes y así en adelante con los meses. Servicios de redes sociales sin garantía.
+    © 2026 SHOP ORIGINS · Precios en MXN · Garantía streaming: 25 días por mes · Redes sociales sin garantía.
   </footer>
 
-  <!-- Modal -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
+      <img id="modalImg" class="modal-img" alt="" />
       <h3 id="modalTitle">Producto</h3>
       <p id="modalDesc">Descripción</p>
       <div class="modal-price" id="modalPrice">$0 MXN</div>
       <div class="modal-actions">
-        <a class="btn-discord" style="margin-top:0;" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Pedir por Discord</a>
+        <a class="btn-discord" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Pedir por Discord</a>
         <button class="btn-secondary" id="copyOrderBtn">Copiar mensaje de pedido</button>
         <button class="btn-secondary" id="closeModalBtn">Cerrar</button>
       </div>
@@ -494,7 +301,35 @@
   </div>
 
   <script>
-    // AQUÍ PUEDES AGREGAR, EDITAR O QUITAR PRODUCTOS Y JUEGOS DE PS5 / XBOX
+    // Portadas integradas por categoría (puedes sustituirlas por tus archivos .jpg subidos al repo)
+    const ART = {
+      pavos: makeArt("V-BUCKS", "PAVOS FN", "#2b1055", "#ec4899"),
+      crew: makeArt("CREW PASS", "FORTNITE CREW", "#1e1b4b", "#38bdf8"),
+      codigos: makeArt("XBOX KEY", "PAQUETES FN", "#14532d", "#22c55e"),
+      streaming: makeArt("STREAMING", "PERFIL / 4K", "#4c0519", "#fb7185"),
+      completas: makeArt("FULL ACCOUNT", "CUENTA COMPLETA", "#451a03", "#f59e0b"),
+      redes: makeArt("SOCIAL BOOST", "IG / TIKTOK", "#0c4a6e", "#38bdf8"),
+      tiktok: makeArt("LIVE COINS", "MONEDAS TIKTOK", "#111827", "#f43f5e"),
+      juegos: makeArt("CONSOLE", "PS5 / XBOX", "#172554", "#60a5fa")
+    };
+
+    function makeArt(tag, title, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="320" fill="url(#g)"/>
+        <circle cx="515" cy="60" r="110" fill="rgba(255,255,255,0.10)"/>
+        <rect x="34" y="34" width="160" height="36" rx="18" fill="rgba(0,0,0,0.35)"/>
+        <text x="114" y="58" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="800" text-anchor="middle">${tag}</text>
+        <text x="34" y="255" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="900">${title}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     const PRODUCTS = [
       // Pavos vía regalo
       { cat: "pavos", label: "Pavos Vía Regalo", title: "500 Pavos", sub: "Se envía como regalo en el juego", price: "$75 MXN" },
@@ -511,20 +346,20 @@
       { cat: "pavos", label: "Pavos Personales", title: "12,500 Pavos", sub: "Recarga directa a tu cuenta", price: "$1,380 MXN" },
 
       // Club Fortnite Crew - Vinculación
-      { cat: "pavos", label: "Club Crew · Vinculación", title: "1 Mes de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos + Pase + Skin", price: "$70 MXN" },
-      { cat: "pavos", label: "Club Crew · Vinculación", title: "2 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$120 MXN" },
-      { cat: "pavos", label: "Club Crew · Vinculación", title: "3 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$170 MXN" },
-      { cat: "pavos", label: "Club Crew · Vinculación", title: "4 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$200 MXN" },
-      { cat: "pavos", label: "Club Crew · Vinculación", title: "5 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$265 MXN" },
-      { cat: "pavos", label: "Club Crew · Vinculación", title: "6 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$290 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "1 Mes de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos + Pase + Skin", price: "$70 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "2 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$120 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "3 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$170 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "4 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$200 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "5 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$265 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "6 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$290 MXN" },
 
       // Club Fortnite Crew - Perfil
-      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "1 Mes de Club Xbox", sub: "Cuenta personal / renovación", price: "$130 MXN" },
-      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "2 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$170 MXN" },
-      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "3 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$230 MXN" },
-      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "4 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$300 MXN" },
-      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "5 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$370 MXN" },
-      { cat: "pavos", label: "Club Crew · Vía Perfil", title: "6 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$400 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "1 Mes de Club Xbox", sub: "Cuenta personal / renovación", price: "$130 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "2 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$170 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "3 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$230 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "4 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$300 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "5 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$370 MXN" },
+      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "6 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$400 MXN" },
 
       // Códigos Fortnite Xbox
       { cat: "codigos", label: "Código Xbox", title: "Paquete Leyendas de Lava", sub: "Canjea en Xbox · Stock disponible", price: "Consultar" },
@@ -578,16 +413,20 @@
       { cat: "tiktok", label: "TikTok Live", title: "1,000 Monedas", sub: "Pregunta por cualquier cantidad", price: "$290 MXN" },
       { cat: "tiktok", label: "TikTok Live", title: "1,500 Monedas", sub: "Pregunta por cualquier cantidad", price: "$390 MXN" },
 
-      // Juegos PS5 / Xbox (Ejemplo editable)
-      { cat: "juegos", label: "PS5 · Juego", title: "DRAGON BALL: Sparking! ZERO PS5", sub: "Ejemplo editable — cámbialo por tu stock", price: "$257 MXN", oldPrice: "$616 MXN", discount: "-36%" },
+      // Juegos PS5 / Xbox
+      { cat: "juegos", label: "PS5 · Juego", title: "DRAGON BALL: Sparking! ZERO PS5", sub: "Edita aquí tu stock real", price: "$257 MXN", oldPrice: "$616 MXN", discount: "-58%" },
       { cat: "juegos", label: "Xbox · Juego", title: "Agrega aquí tu juego de Xbox", sub: "Edita la lista PRODUCTS dentro de index.html", price: "Consultar" }
     ];
 
     let activeCat = "todos";
     let selectedProduct = null;
-
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
+    const countBar = document.getElementById("countBar");
+
+    function getImg(p) {
+      return p.img || ART[p.cat] || ART.pavos;
+    }
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
@@ -597,10 +436,14 @@
         return matchCat && matchText;
       });
 
-      grid.innerHTML = filtered.map((p, idx) => `
+      countBar.textContent = `Mostrando ${filtered.length} de ${PRODUCTS.length} productos`;
+
+      grid.innerHTML = filtered.map(p => `
         <article class="card">
-          <div class="card-top ${p.cat}"></div>
-          ${p.discount ? `<span class="discount">${p.discount}</span>` : ""}
+          <div class="card-media">
+            <img src="${getImg(p)}" alt="${p.title}" loading="lazy" />
+            ${p.discount ? `<span class="discount">${p.discount}</span>` : ""}
+          </div>
           <div class="card-body">
             <div class="cat-tag">${p.label}</div>
             <h3 class="card-title">${p.title}</h3>
@@ -617,35 +460,25 @@
 
     function setFilter(cat) {
       activeCat = cat;
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
-      });
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
       render();
     }
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => setFilter(btn.dataset.cat));
-    });
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => setFilter(btn.dataset.cat)));
     searchInput.addEventListener("input", render);
 
-    // Drawer
     const drawer = document.getElementById("drawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("openMenuBtn").onclick = () => {
-      drawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-    };
-    function closeDrawer() {
-      drawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-    }
+    document.getElementById("openMenuBtn").onclick = () => { drawer.classList.add("open"); drawerBackdrop.classList.add("open"); };
+    function closeDrawer() { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); }
     document.getElementById("closeMenuBtn").onclick = closeDrawer;
     drawerBackdrop.onclick = closeDrawer;
 
-    // Modal
     const modalBackdrop = document.getElementById("modalBackdrop");
     function openModal(index) {
       selectedProduct = PRODUCTS[index];
+      document.getElementById("modalImg").src = getImg(selectedProduct);
+      document.getElementById("modalImg").alt = selectedProduct.title;
       document.getElementById("modalTitle").textContent = selectedProduct.title;
       document.getElementById("modalDesc").textContent = `${selectedProduct.label} — ${selectedProduct.sub}`;
       document.getElementById("modalPrice").textContent = selectedProduct.price;
@@ -657,11 +490,10 @@
     document.getElementById("copyOrderBtn").onclick = () => {
       if (!selectedProduct) return;
       const msg = `Hola, me interesa pedir: ${selectedProduct.title} (${selectedProduct.label}) - ${selectedProduct.price}`;
-      navigator.clipboard.writeText(msg).then(() => {
-        const btn = document.getElementById("copyOrderBtn");
-        btn.textContent = "¡Mensaje copiado!";
-        setTimeout(() => btn.textContent = "Copiar mensaje de pedido", 1800);
-      });
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      const btn = document.getElementById("copyOrderBtn");
+      btn.textContent = "¡Mensaje copiado!";
+      setTimeout(() => btn.textContent = "Copiar mensaje de pedido", 1800);
     };
 
     render();
