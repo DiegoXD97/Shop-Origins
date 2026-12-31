@@ -6,7 +6,7 @@
   <title>SHOP ORIGINS | Tienda Digital</title>
   <style>
     :root {
-      --bg: #120d1d;
+      --bg: #0e0918;
       --surface: #1b152b;
       --surface-2: #241c3a;
       --text: #f8fafc;
@@ -24,7 +24,13 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #281647 0%, var(--bg) 55%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.24) 0%, transparent 42%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -36,7 +42,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(18, 13, 29, 0.9);
+      background: rgba(14, 9, 24, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -66,28 +72,40 @@
 
     /* Drawer */
     .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
       z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
       position: fixed; top: 0; right: 0; width: min(86vw, 340px); height: 100%;
-      background: var(--surface); z-index: 70; transform: translateX(100%);
-      transition: transform 0.25s ease; padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); border-left: 1px solid var(--border);
+      z-index: 70; transform: translateX(100%);
+      transition: transform 0.25s ease; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
     }
     .drawer.open { transform: translateX(0); }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .drawer-link { padding: 12px 6px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .drawer nav { display: flex; flex-direction: column; gap: 2px; }
+    .drawer-link {
+      display: block; width: 100%; padding: 13px 8px;
+      border-bottom: 1px solid var(--border); font-weight: 700;
+      font-size: 0.92rem; text-transform: uppercase;
+    }
+    .drawer-link:hover { color: #e9d5ff; }
 
     .btn-discord {
       display: flex; align-items: center; justify-content: center; gap: 8px;
       background: linear-gradient(135deg, #5865f2, #7c3aed); color: #fff;
       font-weight: 800; padding: 12px 16px; border-radius: 12px; border: none; cursor: pointer;
+      margin-top: auto;
     }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
 
-    /* Hero */
+    /* Hero limpio (sin imagen con texto quemado) */
     .hero {
       position: relative;
       overflow: hidden;
@@ -95,22 +113,31 @@
       border: 1px solid rgba(236, 72, 153, 0.35);
       box-shadow: var(--shadow);
       margin-bottom: 16px;
-      min-height: 270px;
+      min-height: 215px;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       background:
-        linear-gradient(90deg, rgba(16, 10, 28, 0.94) 0%, rgba(16, 10, 28, 0.62) 60%, rgba(16, 10, 28, 0.28) 100%),
-        url("IMG_9021.jpeg") center / cover no-repeat,
-        linear-gradient(135deg, #1a2342, #6d28d9 58%, #db2777);
+        radial-gradient(circle at 90% 20%, rgba(236, 72, 153, 0.28), transparent 46%),
+        radial-gradient(circle at 12% 90%, rgba(88, 101, 242, 0.24), transparent 50%),
+        linear-gradient(135deg, #160f26 0%, #241542 58%, #351954 100%);
     }
-    .hero-content { position: relative; z-index: 2; padding: 22px; max-width: 660px; }
-    .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chip {
-      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(14, 9, 24, 0.55) 0%, transparent 70%);
+      pointer-events: none;
     }
-    .hero h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
-    .hero p { font-size: 0.92rem; color: #ede9fe; margin-bottom: 14px; }
+    .hero-content { position: relative; z-index: 2; padding: 24px 22px; max-width: 680px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #f5d0fe; background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.65rem; font-weight: 900; margin-bottom: 6px; }
+    .hero p { font-size: 0.92rem; color: #ede9fe; margin-bottom: 16px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill-cta {
       background: #fff; color: #161026; font-weight: 800; font-size: 0.85rem; padding: 10px 14px; border-radius: 10px;
@@ -240,18 +267,12 @@
   <main class="container">
     <section class="hero">
       <div class="hero-content">
-        <div class="hero-chips">
-          <span class="chip">REGALOS</span>
-          <span class="chip">RECARGAS</span>
-          <span class="chip">PASE DE BATALLA</span>
-          <span class="chip">FORTNITE CREW</span>
-          <span class="chip">SOPORTE 24/7</span>
-        </div>
-        <h1>Games FN Origin · SHOP ORIGINS</h1>
-        <p>Dudas o compras: saca ticket en soporte de Discord o escríbenos por Instagram.</p>
+        <div class="hero-eyebrow">Soporte 24/7 · Entrega rápida</div>
+        <h1>SHOP ORIGINS</h1>
+        <p>Pavos, Club Crew, paquetes Xbox, streaming y monedas TikTok. Saca ticket en soporte para pedir.</p>
         <div class="hero-actions">
-          <a class="pill-cta" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">discord.gg/CGPKyDYZs7</a>
-          <a class="pill-cta ghost" href="https://instagram.com/ORIGIN_SHOP7" target="_blank" rel="noopener">@ORIGIN_SHOP7</a>
+          <a class="pill-cta" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Soporte en Discord</a>
+          <a class="pill-cta ghost" href="https://instagram.com/ORIGIN_SHOP7" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
     </section>
@@ -301,7 +322,6 @@
   </div>
 
   <script>
-    // Portadas integradas con tus imágenes subidas al repositorio de GitHub
     const ART = {
       pavos: "IMG_9498.jpeg",
       crew: "IMG_9499.jpeg",
