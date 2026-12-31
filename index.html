@@ -146,12 +146,12 @@
     }
     .card-media {
       position: relative;
-      height: 118px;
+      height: 140px;
       background: var(--surface-2);
       overflow: hidden;
     }
     .card-media img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;
     }
     .discount {
       position: absolute; top: 8px; left: 8px; background: #e11d48; color: #fff;
@@ -191,8 +191,8 @@
       max-width: 420px; width: 100%; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .modal-img {
-      width: 100%; height: 132px; object-fit: cover; border-radius: 12px;
-      margin-bottom: 12px; border: 1px solid var(--border);
+      width: 100%; height: 170px; object-fit: cover; object-position: top; border-radius: 12px;
+      margin-bottom: 12px; border: 1px solid var(--border); background: var(--surface-2);
     }
     .modal h3 { font-size: 1.15rem; margin-bottom: 6px; }
     .modal p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
@@ -283,220 +283,4 @@
   </main>
 
   <footer>
-    © 2026 SHOP ORIGINS · Precios en MXN · Garantía streaming: 25 días por mes · Redes sociales sin garantía.
-  </footer>
-
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <img id="modalImg" class="modal-img" alt="" />
-      <h3 id="modalTitle">Producto</h3>
-      <p id="modalDesc">Descripción</p>
-      <div class="modal-price" id="modalPrice">$0 MXN</div>
-      <div class="modal-actions">
-        <a class="btn-discord" href="https://discord.gg/CGPKyDYZs7" target="_blank" rel="noopener">Pedir por Discord</a>
-        <button class="btn-secondary" id="copyOrderBtn">Copiar mensaje de pedido</button>
-        <button class="btn-secondary" id="closeModalBtn">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Portadas integradas por categoría (puedes sustituirlas por tus archivos .jpg subidos al repo)
-    const ART = {
-      pavos: makeArt("V-BUCKS", "PAVOS FN", "#2b1055", "#ec4899"),
-      crew: makeArt("CREW PASS", "FORTNITE CREW", "#1e1b4b", "#38bdf8"),
-      codigos: makeArt("XBOX KEY", "PAQUETES FN", "#14532d", "#22c55e"),
-      streaming: makeArt("STREAMING", "PERFIL / 4K", "#4c0519", "#fb7185"),
-      completas: makeArt("FULL ACCOUNT", "CUENTA COMPLETA", "#451a03", "#f59e0b"),
-      redes: makeArt("SOCIAL BOOST", "IG / TIKTOK", "#0c4a6e", "#38bdf8"),
-      tiktok: makeArt("LIVE COINS", "MONEDAS TIKTOK", "#111827", "#f43f5e"),
-      juegos: makeArt("CONSOLE", "PS5 / XBOX", "#172554", "#60a5fa")
-    };
-
-    function makeArt(tag, title, c1, c2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${c1}"/>
-            <stop offset="100%" stop-color="${c2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="320" fill="url(#g)"/>
-        <circle cx="515" cy="60" r="110" fill="rgba(255,255,255,0.10)"/>
-        <rect x="34" y="34" width="160" height="36" rx="18" fill="rgba(0,0,0,0.35)"/>
-        <text x="114" y="58" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="800" text-anchor="middle">${tag}</text>
-        <text x="34" y="255" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="900">${title}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    const PRODUCTS = [
-      // Pavos vía regalo
-      { cat: "pavos", label: "Pavos Vía Regalo", title: "500 Pavos", sub: "Se envía como regalo en el juego", price: "$75 MXN" },
-      { cat: "pavos", label: "Pavos Vía Regalo", title: "800 Pavos", sub: "Se envía como regalo en el juego", price: "$115 MXN" },
-      { cat: "pavos", label: "Pavos Vía Regalo", title: "1,200 Pavos", sub: "Se envía como regalo en el juego", price: "$155 MXN" },
-      { cat: "pavos", label: "Pavos Vía Regalo", title: "1,500 Pavos", sub: "Se envía como regalo en el juego", price: "$200 MXN" },
-      { cat: "pavos", label: "Pavos Vía Regalo", title: "1,800 Pavos", sub: "Se envía como regalo en el juego", price: "$265 MXN" },
-      { cat: "pavos", label: "Pavos Vía Regalo", title: "2,000 Pavos", sub: "Se envía como regalo en el juego", price: "$330 MXN" },
-
-      // Pavos personales
-      { cat: "pavos", label: "Pavos Personales", title: "800 Pavos", sub: "Recarga directa a tu cuenta", price: "$145 MXN" },
-      { cat: "pavos", label: "Pavos Personales", title: "2,400 Pavos", sub: "Recarga directa a tu cuenta", price: "$350 MXN" },
-      { cat: "pavos", label: "Pavos Personales", title: "4,500 Pavos", sub: "Recarga directa a tu cuenta", price: "$570 MXN" },
-      { cat: "pavos", label: "Pavos Personales", title: "12,500 Pavos", sub: "Recarga directa a tu cuenta", price: "$1,380 MXN" },
-
-      // Club Fortnite Crew - Vinculación
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "1 Mes de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos + Pase + Skin", price: "$70 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "2 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$120 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "3 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$170 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "4 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$200 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "5 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$265 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vinculación", title: "6 Meses de Club Xbox", sub: "Cuentas nuevas · 1,000 pavos mensuales + Pase", price: "$290 MXN" },
-
-      // Club Fortnite Crew - Perfil
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "1 Mes de Club Xbox", sub: "Cuenta personal / renovación", price: "$130 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "2 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$170 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "3 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$230 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "4 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$300 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "5 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$370 MXN" },
-      { cat: "pavos", img: ART.crew, label: "Club Crew · Vía Perfil", title: "6 Meses de Club Xbox", sub: "Cuenta personal / renovación", price: "$400 MXN" },
-
-      // Códigos Fortnite Xbox
-      { cat: "codigos", label: "Código Xbox", title: "Paquete Leyendas de Lava", sub: "Canjea en Xbox · Stock disponible", price: "Consultar" },
-      { cat: "codigos", label: "Código Xbox", title: "Storm-Wild Raven", sub: "Canjea en Xbox · Entrega inmediata", price: "Consultar" },
-      { cat: "codigos", label: "Código Xbox", title: "Paquete Leyendas de Menta", sub: "Canjea en Xbox · Entrega inmediata", price: "Consultar" },
-      { cat: "codigos", label: "Código Xbox", title: "Paquete Guardia Carmesí", sub: "Canjea en Xbox · Entrega inmediata", price: "Consultar" },
-      { cat: "codigos", label: "Código Xbox", title: "Paquete Leyendas Congeladas", sub: "Canjea en Xbox · Stock limitado", price: "Consultar" },
-      { cat: "codigos", label: "Código Xbox", title: "Paquete Rompeolas", sub: "Canjea en Xbox · Stock limitado", price: "Consultar" },
-
-      // Perfiles Streaming
-      { cat: "streaming", label: "Perfil Streaming", title: "Netflix Premium", sub: "Garantía 25 días por mes", price: "$97 MXN" },
-      { cat: "streaming", label: "Perfil Streaming", title: "Crunchyroll Perfil", sub: "Garantía 25 días por mes", price: "$48 MXN" },
-      { cat: "streaming", label: "Perfil Streaming", title: "Prime Video S/A", sub: "Garantía 25 días por mes", price: "$58 MXN" },
-      { cat: "streaming", label: "Perfil Streaming", title: "Disney+ Premium Perfil", sub: "Garantía 25 días por mes", price: "$53 MXN" },
-      { cat: "streaming", label: "Perfil Streaming", title: "Max Platino Perfil", sub: "Garantía 25 días por mes", price: "$45 MXN" },
-      { cat: "streaming", label: "Perfil Streaming", title: "Paramount+ Perfil", sub: "Garantía 25 días por mes", price: "$48 MXN" },
-      { cat: "streaming", label: "Perfil Streaming", title: "IPTV Perfil", sub: "Garantía 25 días por mes", price: "$38 MXN" },
-      { cat: "streaming", label: "Prime + Canales", title: "Prime con Canales", sub: "Paramount, Max, Fox One, Universal, Fox One Sport y ViX", price: "$145 MXN" },
-      { cat: "streaming", label: "Streaming", title: "ViX 1 Mes", sub: "Activación rápida", price: "$25 MXN" },
-      { cat: "streaming", label: "Streaming", title: "ViX Anual", sub: "Activación rápida", price: "$78 MXN" },
-      { cat: "streaming", label: "Streaming", title: "Fox One", sub: "Activación rápida", price: "$40 MXN" },
-      { cat: "streaming", label: "Streaming", title: "YouTube Individual 1M", sub: "Activación rápida", price: "$55 MXN" },
-
-      // Cuentas Completas
-      { cat: "completas", label: "Cuenta Completa", title: "Netflix Premium Completa", sub: "100% tuya · Garantía 25 días", price: "$250 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Netflix Privada", sub: "100% tuya · Garantía 25 días", price: "$160 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Crunchyroll Completa", sub: "100% tuya · Garantía 25 días", price: "$90 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Disney+ Premium Completa", sub: "100% tuya · Garantía 25 días", price: "$110 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Max 4 Dispositivos", sub: "100% tuya · Garantía 25 días", price: "$95 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Paramount+ Completa", sub: "100% tuya · Garantía 25 días", price: "$98 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Gemini 3 Meses", sub: "Activación rápida", price: "$165 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Prime Video con Canales", sub: "Paramount+, Max, Fox One, Universal, Fox One Sport y ViX", price: "$275 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "ViX Completa 1 Mes", sub: "Activación rápida", price: "$48 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "ViX Completa Anual", sub: "Activación rápida", price: "$135 MXN" },
-      { cat: "completas", label: "Cuenta Completa", title: "Fox One Completa", sub: "Activación rápida", price: "$90 MXN" },
-      { cat: "completas", label: "Apple TV", title: "Apple TV 1 Mes / 3 Meses", sub: "1M: $55 MXN · 3M: $140 MXN", price: "Desde $55 MXN" },
-      { cat: "completas", label: "Apps y Software", title: "Canva Pro Completa", sub: "1M $14 · 2M $36 · 3M $48 · 4M $58 · 5M $68 · 6M $88 · 10M $117", price: "Desde $14 MXN" },
-
-      // Redes Sociales
-      { cat: "redes", label: "Instagram", title: "Seguidores Instagram (1K)", sub: "Sin garantía", price: "$50 MXN" },
-      { cat: "redes", label: "Instagram", title: "Likes Instagram (1K)", sub: "Sin garantía", price: "$35 MXN" },
-      { cat: "redes", label: "Instagram", title: "Vistas Instagram (1K)", sub: "Sin garantía", price: "$30 MXN" },
-      { cat: "redes", label: "TikTok", title: "Seguidores TikTok (1K)", sub: "Sin garantía", price: "$55 MXN" },
-      { cat: "redes", label: "TikTok", title: "Likes TikTok (1K)", sub: "Sin garantía", price: "$40 MXN" },
-      { cat: "redes", label: "TikTok", title: "Vistas TikTok (1K)", sub: "Sin garantía", price: "$45 MXN" },
-
-      // Monedas TikTok Live
-      { cat: "tiktok", label: "TikTok Live", title: "100 Monedas", sub: "Pregunta por cualquier cantidad", price: "$45 MXN" },
-      { cat: "tiktok", label: "TikTok Live", title: "200 Monedas", sub: "Pregunta por cualquier cantidad", price: "$75 MXN" },
-      { cat: "tiktok", label: "TikTok Live", title: "500 Monedas", sub: "Pregunta por cualquier cantidad", price: "$150 MXN" },
-      { cat: "tiktok", label: "TikTok Live", title: "1,000 Monedas", sub: "Pregunta por cualquier cantidad", price: "$290 MXN" },
-      { cat: "tiktok", label: "TikTok Live", title: "1,500 Monedas", sub: "Pregunta por cualquier cantidad", price: "$390 MXN" },
-
-      // Juegos PS5 / Xbox
-      { cat: "juegos", label: "PS5 · Juego", title: "DRAGON BALL: Sparking! ZERO PS5", sub: "Edita aquí tu stock real", price: "$257 MXN", oldPrice: "$616 MXN", discount: "-58%" },
-      { cat: "juegos", label: "Xbox · Juego", title: "Agrega aquí tu juego de Xbox", sub: "Edita la lista PRODUCTS dentro de index.html", price: "Consultar" }
-    ];
-
-    let activeCat = "todos";
-    let selectedProduct = null;
-    const grid = document.getElementById("productGrid");
-    const searchInput = document.getElementById("searchInput");
-    const countBar = document.getElementById("countBar");
-
-    function getImg(p) {
-      return p.img || ART[p.cat] || ART.pavos;
-    }
-
-    function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCat === "todos" || p.cat === activeCat;
-        const matchText = (p.title + " " + p.sub + " " + p.label).toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      countBar.textContent = `Mostrando ${filtered.length} de ${PRODUCTS.length} productos`;
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="card">
-          <div class="card-media">
-            <img src="${getImg(p)}" alt="${p.title}" loading="lazy" />
-            ${p.discount ? `<span class="discount">${p.discount}</span>` : ""}
-          </div>
-          <div class="card-body">
-            <div class="cat-tag">${p.label}</div>
-            <h3 class="card-title">${p.title}</h3>
-            <p class="card-sub">${p.sub}</p>
-            <div class="price-row">
-              <span class="price">${p.price}</span>
-              ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
-            </div>
-            <button class="btn-card" onclick="openModal(${PRODUCTS.indexOf(p)})">Ver detalles / Pedir</button>
-          </div>
-        </article>
-      `).join("") || `<p style="grid-column:1/-1; color:var(--muted); padding:20px 0;">No se encontraron productos.</p>`;
-    }
-
-    function setFilter(cat) {
-      activeCat = cat;
-      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
-      render();
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => setFilter(btn.dataset.cat)));
-    searchInput.addEventListener("input", render);
-
-    const drawer = document.getElementById("drawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    document.getElementById("openMenuBtn").onclick = () => { drawer.classList.add("open"); drawerBackdrop.classList.add("open"); };
-    function closeDrawer() { drawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); }
-    document.getElementById("closeMenuBtn").onclick = closeDrawer;
-    drawerBackdrop.onclick = closeDrawer;
-
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    function openModal(index) {
-      selectedProduct = PRODUCTS[index];
-      document.getElementById("modalImg").src = getImg(selectedProduct);
-      document.getElementById("modalImg").alt = selectedProduct.title;
-      document.getElementById("modalTitle").textContent = selectedProduct.title;
-      document.getElementById("modalDesc").textContent = `${selectedProduct.label} — ${selectedProduct.sub}`;
-      document.getElementById("modalPrice").textContent = selectedProduct.price;
-      modalBackdrop.classList.add("open");
-    }
-    document.getElementById("closeModalBtn").onclick = () => modalBackdrop.classList.remove("open");
-    modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); };
-
-    document.getElementById("copyOrderBtn").onclick = () => {
-      if (!selectedProduct) return;
-      const msg = `Hola, me interesa pedir: ${selectedProduct.title} (${selectedProduct.label}) - ${selectedProduct.price}`;
-      navigator.clipboard?.writeText(msg).catch(() => {});
-      const btn = document.getElementById("copyOrderBtn");
-      btn.textContent = "¡Mensaje copiado!";
-      setTimeout(() => btn.textContent = "Copiar mensaje de pedido", 1800);
-    };
-
-    render();
-  </script>
-</body>
-</html>
+    © 2026 SHOP ORIGINS · Precios en MXN · Garantía streaming: 25 días por mes
